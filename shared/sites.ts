@@ -1,0 +1,32 @@
+import type { SiteSummary } from './types.ts'
+
+/** Situs yang dipantau setiap minggu. Menambah satu baris di sini sudah cukup. */
+export const SITES: Pick<SiteSummary, 'id' | 'name' | 'kind' | 'url'>[] = [
+  { id: 'ugm', name: 'Universitas Gadjah Mada', kind: 'kampus', url: 'https://ugm.ac.id/' },
+  { id: 'ui', name: 'Universitas Indonesia', kind: 'kampus', url: 'https://www.ui.ac.id/' },
+  { id: 'itb', name: 'Institut Teknologi Bandung', kind: 'kampus', url: 'https://itb.ac.id/' },
+  { id: 'ipb', name: 'IPB University', kind: 'kampus', url: 'https://www.ipb.ac.id/' },
+  { id: 'its', name: 'Institut Teknologi Sepuluh Nopember', kind: 'kampus', url: 'https://www.its.ac.id/' },
+  { id: 'unair', name: 'Universitas Airlangga', kind: 'kampus', url: 'https://unair.ac.id/' },
+  { id: 'undip', name: 'Universitas Diponegoro', kind: 'kampus', url: 'https://www.undip.ac.id/' },
+  { id: 'ub', name: 'Universitas Brawijaya', kind: 'kampus', url: 'https://ub.ac.id/' },
+  { id: 'umm', name: 'Universitas Muhammadiyah Malang', kind: 'kampus', url: 'https://www.umm.ac.id/' },
+  { id: 'unhas', name: 'Universitas Hasanuddin', kind: 'kampus', url: 'https://www.unhas.ac.id/' },
+  { id: 'uns', name: 'Universitas Sebelas Maret', kind: 'kampus', url: 'https://uns.ac.id/' },
+  { id: 'uny', name: 'Universitas Negeri Yogyakarta', kind: 'kampus', url: 'https://www.uny.ac.id/' },
+  { id: 'telkom', name: 'Telkom University', kind: 'kampus', url: 'https://telkomuniversity.ac.id/' },
+  { id: 'bmkg', name: 'BMKG', kind: 'layanan', url: 'https://www.bmkg.go.id/' },
+  { id: 'bps', name: 'Badan Pusat Statistik', kind: 'layanan', url: 'https://www.bps.go.id/' },
+  { id: 'bi', name: 'Bank Indonesia', kind: 'layanan', url: 'https://www.bi.go.id/' },
+  { id: 'ojk', name: 'Otoritas Jasa Keuangan', kind: 'layanan', url: 'https://www.ojk.go.id/' },
+  { id: 'dikdasmen', name: 'Kemendikdasmen', kind: 'layanan', url: 'https://www.kemendikdasmen.go.id/' },
+  { id: 'pajak', name: 'Direktorat Jenderal Pajak', kind: 'layanan', url: 'https://www.pajak.go.id/' },
+  { id: 'bpjs-kesehatan', name: 'BPJS Kesehatan', kind: 'layanan', url: 'https://www.bpjs-kesehatan.go.id/' },
+  { id: 'kai', name: 'Kereta Api Indonesia', kind: 'layanan', url: 'https://www.kai.id/' },
+  { id: 'imigrasi', name: 'Direktorat Jenderal Imigrasi', kind: 'layanan', url: 'https://www.imigrasi.go.id/' },
+  { id: 'kemkes', name: 'Kementerian Kesehatan', kind: 'layanan', url: 'https://kemkes.go.id/' },
+  { id: 'jakarta', name: 'Pemprov DKI Jakarta', kind: 'layanan', url: 'https://www.jakarta.go.id/' },
+  { id: 'surabaya', name: 'Pemkot Surabaya', kind: 'layanan', url: 'https://www.surabaya.go.id/' },
+  { id: 'pln', name: 'PLN', kind: 'layanan', url: 'https://www.pln.co.id/' },
+  { id: 'pos', name: 'Pos Indonesia', kind: 'layanan', url: 'https://www.posindonesia.co.id/' },
+]

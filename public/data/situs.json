@@ -1,0 +1,421 @@
+{
+ "updatedAt": "2026-12-22T11:40:28.540Z",
+ "sites": [
+  {
+   "id": "ugm",
+   "name": "Universitas Gadjah Mada",
+   "kind": "kampus",
+   "url": "https://ugm.ac.id/",
+   "score": 85,
+   "checkedAt": "2026-12-22T11:35:59.472Z",
+   "issueCount": 5,
+   "topRule": "button-name",
+   "history": [
+    {
+     "at": "2026-12-22T11:35:59.472Z",
+     "score": 85
+    }
+   ]
+  },
+  {
+   "id": "itb",
+   "name": "Institut Teknologi Bandung",
+   "kind": "kampus",
+   "url": "https://itb.ac.id/",
+   "score": 85,
+   "checkedAt": "2026-12-22T11:35:46.996Z",
+   "issueCount": 4,
+   "topRule": "color-contrast",
+   "history": [
+    {
+     "at": "2026-12-22T11:35:46.996Z",
+     "score": 85
+    }
+   ]
+  },
+  {
+   "id": "its",
+   "name": "Institut Teknologi Sepuluh Nopember",
+   "kind": "kampus",
+   "url": "https://www.its.ac.id/",
+   "score": 91,
+   "checkedAt": "2026-12-22T11:36:10.838Z",
+   "issueCount": 3,
+   "topRule": "target-size",
+   "history": [
+    {
+     "at": "2026-12-22T11:36:10.838Z",
+     "score": 91
+    }
+   ]
+  },
+  {
+   "id": "unair",
+   "name": "Universitas Airlangga",
+   "kind": "kampus",
+   "url": "https://unair.ac.id/",
+   "score": 97,
+   "checkedAt": "2026-12-22T11:36:37.990Z",
+   "issueCount": 1,
+   "topRule": "aria-command-name",
+   "history": [
+    {
+     "at": "2026-12-22T11:36:37.990Z",
+     "score": 97
+    }
+   ]
+  },
+  {
+   "id": "undip",
+   "name": "Universitas Diponegoro",
+   "kind": "kampus",
+   "url": "https://www.undip.ac.id/",
+   "score": 90,
+   "checkedAt": "2026-12-22T11:36:20.854Z",
+   "issueCount": 3,
+   "topRule": "aria-required-children",
+   "history": [
+    {
+     "at": "2026-12-22T11:36:20.854Z",
+     "score": 90
+    }
+   ]
+  },
+  {
+   "id": "ub",
+   "name": "Universitas Brawijaya",
+   "kind": "kampus",
+   "url": "https://ub.ac.id/",
+   "score": 96,
+   "checkedAt": "2026-12-22T11:36:39.585Z",
+   "issueCount": 1,
+   "topRule": "image-alt",
+   "history": [
+    {
+     "at": "2026-12-22T11:36:39.585Z",
+     "score": 96
+    }
+   ]
+  },
+  {
+   "id": "unhas",
+   "name": "Universitas Hasanuddin",
+   "kind": "kampus",
+   "url": "https://www.unhas.ac.id/",
+   "score": 97,
+   "checkedAt": "2026-12-22T11:36:50.161Z",
+   "issueCount": 1,
+   "topRule": "color-contrast",
+   "history": [
+    {
+     "at": "2026-12-22T11:36:50.161Z",
+     "score": 97
+    }
+   ]
+  },
+  {
+   "id": "uns",
+   "name": "Universitas Sebelas Maret",
+   "kind": "kampus",
+   "url": "https://uns.ac.id/",
+   "score": 94,
+   "checkedAt": "2026-12-22T11:36:50.735Z",
+   "issueCount": 2,
+   "topRule": "color-contrast",
+   "history": [
+    {
+     "at": "2026-12-22T11:36:50.735Z",
+     "score": 94
+    }
+   ]
+  },
+  {
+   "id": "uny",
+   "name": "Universitas Negeri Yogyakarta",
+   "kind": "kampus",
+   "url": "https://www.uny.ac.id/",
+   "score": 82,
+   "checkedAt": "2026-12-22T11:37:16.279Z",
+   "issueCount": 6,
+   "topRule": "image-alt",
+   "history": [
+    {
+     "at": "2026-12-22T11:37:16.279Z",
+     "score": 82
+    }
+   ]
+  },
+  {
+   "id": "telkom",
+   "name": "Telkom University",
+   "kind": "kampus",
+   "url": "https://telkomuniversity.ac.id/",
+   "score": 91,
+   "checkedAt": "2026-12-22T11:37:02.159Z",
+   "issueCount": 2,
+   "topRule": "button-name",
+   "history": [
+    {
+     "at": "2026-12-22T11:37:02.159Z",
+     "score": 91
+    }
+   ]
+  },
+  {
+   "id": "bmkg",
+   "name": "BMKG",
+   "kind": "layanan",
+   "url": "https://www.bmkg.go.id/",
+   "score": 97,
+   "checkedAt": "2026-12-22T11:37:33.839Z",
+   "issueCount": 1,
+   "topRule": "label-content-name-mismatch",
+   "history": [
+    {
+     "at": "2026-12-22T11:37:33.839Z",
+     "score": 97
+    }
+   ]
+  },
+  {
+   "id": "bps",
+   "name": "Badan Pusat Statistik",
+   "kind": "layanan",
+   "url": "https://www.bps.go.id/",
+   "score": 88,
+   "checkedAt": "2026-12-22T11:37:33.558Z",
+   "issueCount": 4,
+   "topRule": "button-name",
+   "history": [
+    {
+     "at": "2026-12-22T11:37:33.558Z",
+     "score": 88
+    }
+   ]
+  },
+  {
+   "id": "bi",
+   "name": "Bank Indonesia",
+   "kind": "layanan",
+   "url": "https://www.bi.go.id/",
+   "score": 83,
+   "checkedAt": "2026-12-22T11:37:44.403Z",
+   "issueCount": 6,
+   "topRule": "aria-required-children",
+   "history": [
+    {
+     "at": "2026-12-22T11:37:44.403Z",
+     "score": 83
+    }
+   ]
+  },
+  {
+   "id": "ojk",
+   "name": "Otoritas Jasa Keuangan",
+   "kind": "layanan",
+   "url": "https://www.ojk.go.id/",
+   "score": 93,
+   "checkedAt": "2026-12-22T11:38:22.213Z",
+   "issueCount": 3,
+   "topRule": "link-name",
+   "history": [
+    {
+     "at": "2026-12-22T11:38:22.213Z",
+     "score": 93
+    }
+   ]
+  },
+  {
+   "id": "dikdasmen",
+   "name": "Kemendikdasmen",
+   "kind": "layanan",
+   "url": "https://www.kemendikdasmen.go.id/",
+   "score": 90,
+   "checkedAt": "2026-12-22T11:37:58.040Z",
+   "issueCount": 4,
+   "topRule": "image-alt",
+   "history": [
+    {
+     "at": "2026-12-22T11:37:58.040Z",
+     "score": 90
+    }
+   ]
+  },
+  {
+   "id": "pajak",
+   "name": "Direktorat Jenderal Pajak",
+   "kind": "layanan",
+   "url": "https://www.pajak.go.id/",
+   "score": 100,
+   "checkedAt": "2026-12-22T11:38:25.386Z",
+   "issueCount": 0,
+   "topRule": null,
+   "history": [
+    {
+     "at": "2026-12-22T11:38:25.386Z",
+     "score": 100
+    }
+   ]
+  },
+  {
+   "id": "bpjs-kesehatan",
+   "name": "BPJS Kesehatan",
+   "kind": "layanan",
+   "url": "https://www.bpjs-kesehatan.go.id/",
+   "score": 87,
+   "checkedAt": "2026-12-22T11:38:47.451Z",
+   "issueCount": 5,
+   "topRule": "aria-valid-attr-value",
+   "history": [
+    {
+     "at": "2026-12-22T11:38:47.451Z",
+     "score": 87
+    }
+   ]
+  },
+  {
+   "id": "kai",
+   "name": "Kereta Api Indonesia",
+   "kind": "layanan",
+   "url": "https://www.kai.id/",
+   "score": 86,
+   "checkedAt": "2026-12-22T11:38:35.202Z",
+   "issueCount": 5,
+   "topRule": "button-name",
+   "history": [
+    {
+     "at": "2026-12-22T11:38:35.202Z",
+     "score": 86
+    }
+   ]
+  },
+  {
+   "id": "imigrasi",
+   "name": "Direktorat Jenderal Imigrasi",
+   "kind": "layanan",
+   "url": "https://www.imigrasi.go.id/",
+   "score": 91,
+   "checkedAt": "2026-12-22T11:38:52.959Z",
+   "issueCount": 3,
+   "topRule": "label-content-name-mismatch",
+   "history": [
+    {
+     "at": "2026-12-22T11:38:52.959Z",
+     "score": 91
+    }
+   ]
+  },
+  {
+   "id": "jakarta",
+   "name": "Pemprov DKI Jakarta",
+   "kind": "layanan",
+   "url": "https://www.jakarta.go.id/",
+   "score": 83,
+   "checkedAt": "2026-12-22T11:39:43.537Z",
+   "issueCount": 6,
+   "topRule": "image-alt",
+   "history": [
+    {
+     "at": "2026-12-22T11:39:43.537Z",
+     "score": 83
+    }
+   ]
+  },
+  {
+   "id": "surabaya",
+   "name": "Pemkot Surabaya",
+   "kind": "layanan",
+   "url": "https://www.surabaya.go.id/",
+   "score": 78,
+   "checkedAt": "2026-12-22T11:39:58.054Z",
+   "issueCount": 8,
+   "topRule": "button-name",
+   "history": [
+    {
+     "at": "2026-12-22T11:39:58.054Z",
+     "score": 78
+    }
+   ]
+  },
+  {
+   "id": "pln",
+   "name": "PLN",
+   "kind": "layanan",
+   "url": "https://www.pln.co.id/",
+   "score": 85,
+   "checkedAt": "2026-12-22T11:40:21.501Z",
+   "issueCount": 4,
+   "topRule": "image-alt",
+   "history": [
+    {
+     "at": "2026-12-22T11:40:21.501Z",
+     "score": 85
+    }
+   ]
+  },
+  {
+   "id": "pos",
+   "name": "Pos Indonesia",
+   "kind": "layanan",
+   "url": "https://www.posindonesia.co.id/",
+   "score": 84,
+   "checkedAt": "2026-12-22T11:40:28.432Z",
+   "issueCount": 5,
+   "topRule": "aria-allowed-attr",
+   "history": [
+    {
+     "at": "2026-12-22T11:40:28.432Z",
+     "score": 84
+    }
+   ]
+  }
+ ],
+ "failed": [
+  {
+   "name": "Universitas Indonesia",
+   "url": "https://www.ui.ac.id/",
+   "code": "gagal"
+  },
+  {
+   "name": "IPB University",
+   "url": "https://www.ipb.ac.id/",
+   "code": "gagal"
+  },
+  {
+   "name": "Universitas Muhammadiyah Malang",
+   "url": "https://www.umm.ac.id/",
+   "code": "diblokir"
+  },
+  {
+   "name": "Kementerian Kesehatan",
+   "url": "https://kemkes.go.id/",
+   "code": "terlalu-lama"
+  }
+ ],
+ "common": [
+  {
+   "rule": "color-contrast",
+   "sites": 13
+  },
+  {
+   "rule": "link-name",
+   "sites": 12
+  },
+  {
+   "rule": "button-name",
+   "sites": 9
+  },
+  {
+   "rule": "image-alt",
+   "sites": 7
+  },
+  {
+   "rule": "target-size",
+   "sites": 6
+  },
+  {
+   "rule": "meta-viewport",
+   "sites": 6
+  }
+ ]
+}

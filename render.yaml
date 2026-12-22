@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: cek-akses
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/siap
+    envVars:
+      - key: WEB_ORIGIN
+        value: https://farid275.github.io
+      # jumlah proxy di depan server; cocokkan dengan isi x-forwarded-for setelah tayang
+      - key: PROXY_HOPS
+        value: 1
