@@ -6,6 +6,30 @@ const DATA = `${import.meta.env.BASE_URL}data/`
 /** Laporan dari pemeriksaan barusan; disimpan supaya tidak perlu diambil ulang dari server. */
 const recent = new Map<string, Report>()
 
+/**
+ * Laporan terakhir juga dititipkan ke tab ini supaya tetap terbuka saat halaman dimuat ulang:
+ * server hanya mengingatnya di memori, dan memori itu bisa hilang kapan saja.
+ */
+const KEPT = 'laporan-terakhir'
+
+function keepReport(report: Report) {
+  recent.set(report.id, report)
+  try {
+    sessionStorage.setItem(KEPT, JSON.stringify(report))
+  } catch {
+    // penyimpanan penuh atau dimatikan; laporannya tetap ada di memori
+  }
+}
+
+function keptReport(id: string): Report | null {
+  try {
+    const report: Report | null = JSON.parse(sessionStorage.getItem(KEPT) ?? 'null')
+    return report?.id === id ? report : null
+  } catch {
+    return null
+  }
+}
+
 async function getJson<T>(url: string): Promise<T> {
   const reply = await fetch(url)
   // hosting statis bisa menjawab berkas yang tidak ada dengan halaman HTML
@@ -28,7 +52,7 @@ export interface ReportData {
 }
 
 export async function loadReport(id: string): Promise<ReportData> {
-  const saved = recent.get(id)
+  const saved = recent.get(id) ?? keptReport(id)
   if (saved) return { report: saved, site: null }
   if (id.startsWith('u-')) return { report: await getJson<Report>(`${API}/api/laporan/${id}`), site: null }
   const [report, { sites }] = await Promise.all([getJson<Report>(`${DATA}laporan/${id}.json`), loadIndex()])
@@ -62,7 +86,7 @@ export function startCheck(
     if (event.type === 'step') return on.step(event)
     source.close()
     if (event.type === 'fail') return on.fail(event.code)
-    recent.set(event.report.id, event.report)
+    keepReport(event.report)
     on.done(event.report.id)
   }
   // EventSource menyambung ulang sendiri; di sini itu berarti memeriksa dua kali, jadi ditutup

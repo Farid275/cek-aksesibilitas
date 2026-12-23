@@ -7,3 +7,4 @@ dist
 graphify-out/
 test-results/
 playwright-report/
+.vercel/

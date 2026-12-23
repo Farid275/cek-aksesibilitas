@@ -49,7 +49,7 @@ Server membuka halaman di Chromium, menggulirnya sampai bawah, memotretnya, menj
 
 **Animasi mengikuti isinya.** Cincin di gambar halaman menunjuk elemen yang sedang dibahas, lalu berhenti dihitung begitu sampai. Semua gerakan dikurangi kalau pengunjung memintanya di pengaturan perangkat.
 
-**Laporan pengunjung tidak disimpan permanen.** Hasil hanya ada di memori server, dan hilang saat server dimulai ulang.
+**Laporan pengunjung tidak disimpan permanen.** Hasil hanya ada di memori server dan di tab yang memeriksanya, jadi tautan laporannya bisa berhenti berfungsi untuk orang lain.
 
 ## Batasannya
 
@@ -62,7 +62,7 @@ Server membuka halaman di Chromium, menggulirnya sampai bawah, memotretnya, menj
 
 Web dan servernya terpisah.
 
-1. **Server.** Buat layanan dari `render.yaml` di Render, atau jalankan `Dockerfile` di penyedia lain. Isi `WEB_ORIGIN` dengan asal alamat webnya.
+1. **Server.** Impor repositori ini di Vercel (paket Hobby cukup). [`scripts/vercel.ts`](scripts/vercel.ts) membungkus server menjadi satu fungsi beserta Chromium-nya; asal alamat webnya diatur di berkas itu. Untuk penyedia yang menjalankan kontainer, pakai `Dockerfile` atau `render.yaml` dan isi `WEB_ORIGIN`.
 2. **Web.** Di GitHub, pilih *GitHub Actions* sebagai sumber Pages, lalu buat variabel repositori `API_URL` berisi alamat server. Alur `tayang.yml` membangun web setiap ada perubahan di `main` dan memantau ulang situs contoh setiap Senin.
 
 | Variabel server | Isi |

@@ -1,6 +1,6 @@
 import { createRequire } from 'node:module'
 import { readFile } from 'node:fs/promises'
-import { chromium, type Browser, type Page } from 'playwright'
+import { chromium, type Browser, type LaunchOptions, type Page } from 'playwright'
 import sharp from 'sharp'
 import { scoreOf } from '../shared/score.ts'
 import type { Report, Step, TabStop } from '../shared/types.ts'
@@ -30,27 +30,44 @@ export interface CheckerOptions {
   resolve?: (host: string) => Promise<string>
   /** batas waktu satu pemeriksaan */
   timeout?: number
+  /** tambahan untuk tempat yang membawa browser sendiri, misalnya fungsi Vercel */
+  launchOptions?: () => Promise<LaunchOptions>
+  /** tutup browser setiap selesai memeriksa, untuk tempat yang membekukan proses di antara permintaan */
+  closeAfterCheck?: boolean
 }
 
-export async function createChecker({ guard, parse = parseTarget, resolve = resolvePublic, timeout = 75_000 }: CheckerOptions = {}) {
+export async function createChecker({
+  guard,
+  parse = parseTarget,
+  resolve = resolvePublic,
+  timeout = 75_000,
+  launchOptions,
+  closeAfterCheck = false,
+}: CheckerOptions = {}) {
   const proxy = await startGuard({ resolve, ...guard })
   let browser: Promise<Browser> | null = null
 
   // yang disimpan janjinya, bukan hasilnya: dua pemeriksaan yang mulai bersamaan harus berbagi
   // satu browser, bukan membuka dua dan melupakan salah satunya
+  const start = async (): Promise<Browser> => {
+    const { args = [], ...extra } = (await launchOptions?.()) ?? {}
+    return chromium.launch({
+      proxy: { server: proxy.url },
+      // Playwright mematikan sandbox secara bawaan, padahal yang dibuka di sini halaman tak dikenal.
+      // Di dalam kontainer sandbox sering tidak bisa jalan; di sana kontainernya yang mengurung.
+      chromiumSandbox: process.env.CHROMIUM_SANDBOX !== '0',
+      ...extra,
+      // WebRTC dan QUIC memakai UDP, jadi tidak lewat proxy; keduanya ditutup
+      args: ['--force-webrtc-ip-handling-policy=disable_non_proxied_udp', '--disable-quic', ...args],
+    })
+  }
+
   const launch = async (): Promise<Browser> => {
     if (browser) {
       const running = await browser.catch(() => null)
       if (running?.isConnected()) return running
     }
-    browser = chromium.launch({
-      proxy: { server: proxy.url },
-      // Playwright mematikan sandbox secara bawaan, padahal yang dibuka di sini halaman tak dikenal.
-      // Di dalam kontainer sandbox sering tidak bisa jalan; di sana kontainernya yang mengurung.
-      chromiumSandbox: process.env.CHROMIUM_SANDBOX !== '0',
-      // WebRTC dan QUIC memakai UDP, jadi tidak lewat proxy; keduanya ditutup
-      args: ['--force-webrtc-ip-handling-policy=disable_non_proxied_udp', '--disable-quic'],
-    })
+    browser = start()
     return browser
   }
 
@@ -95,6 +112,7 @@ export async function createChecker({ guard, parse = parseTarget, resolve = reso
     } finally {
       clearTimeout(timer)
       await context.close().catch(() => {})
+      if (closeAfterCheck) await active.close().catch(() => {})
     }
 
     async function assertRobots(target: URL) {

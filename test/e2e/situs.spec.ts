@@ -69,7 +69,8 @@ test('memeriksa sebuah halaman dari awal sampai laporan', async ({ page }) => {
   expect(Math.abs(ring.x + ring.width / 2 - spot.x - spot.width / 2)).toBeLessThan(2)
   expect(Math.abs(ring.y + ring.height / 2 - spot.y - spot.height / 2)).toBeLessThan(2)
 
-  // laporan yang sama masih bisa dibuka dari tautannya
+  // dimuat ulang pun laporannya masih ada, walau server sudah melupakannya
+  await page.route('**/api/laporan/**', (route) => route.fulfill({ status: 404, json: { code: 'tidak-ditemukan' } }))
   await page.reload()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('situs.test')
 })
