@@ -150,7 +150,7 @@ test('daftar situs bisa disaring dan dibuka', async ({ page }) => {
 test.describe('keyboard', () => {
   test.skip(({ isMobile }) => isMobile, 'HP tidak punya tombol Tab')
 
-  test('tautan pintas pertama, lalu cincin mengikuti fokus', async ({ page }) => {
+  test('tautan pintas pertama, lalu penanda fokus menempel di elemennya', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('h1')).toBeVisible()
     await page.keyboard.press('Tab')
@@ -159,11 +159,7 @@ test.describe('keyboard', () => {
     await page.keyboard.press('Tab')
     const link = page.getByRole('link', { name: 'Situs', exact: true })
     await expect(link).toBeFocused()
-    await page.waitForTimeout(1300)
-    const a = (await link.boundingBox())!
-    const b = (await page.locator('.ring:not(.is-local)').boundingBox())!
-    expect(Math.abs(a.x - 6 - b.x)).toBeLessThan(2)
-    expect(Math.abs(a.width + 12 - b.width)).toBeLessThan(2)
+    await expect(link).toHaveCSS('outline-style', 'solid')
   })
 
   test('tab laporan digerakkan dengan panah', async ({ page }) => {
@@ -175,16 +171,56 @@ test.describe('keyboard', () => {
   })
 })
 
-test('gerakan dikurangi: isi langsung tampil, cincin tidak meluncur', async ({ browser }) => {
+test('gerakan dikurangi: isi langsung tampil', async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: 'reduce' })
   await page.goto('/')
   await expect(page.locator('h1')).toBeVisible()
   expect(await page.locator('.letter').first().evaluate((el) => getComputedStyle(el).fontWeight)).toBe('330')
-  await page.keyboard.press('Tab')
-  await page.keyboard.press('Tab')
-  await page.waitForTimeout(120)
-  const a = (await page.getByRole('link', { name: 'Cek Akses' }).boundingBox())!
-  const b = (await page.locator('.ring:not(.is-local)').boundingBox())!
-  expect(Math.abs(a.x - 6 - b.x)).toBeLessThan(2)
   await page.close()
+})
+
+test('beranda yang diam tidak menghitung apa pun', async ({ page }) => {
+  await page.addInitScript(() => {
+    const real = requestAnimationFrame.bind(window)
+    Object.assign(window, { frames: 0 })
+    window.requestAnimationFrame = (fn) => real((t) => ((window as unknown as { frames: number }).frames++, fn(t)))
+  })
+  await page.goto('/')
+  await page.locator('.sample').scrollIntoViewIfNeeded()
+  await page.getByRole('button', { name: 'Jeda' }).click()
+  await page.waitForTimeout(4000)
+  const count = () => page.evaluate(() => (window as unknown as { frames: number }).frames)
+  const before = await count()
+  await page.waitForTimeout(1000)
+  expect((await count()) - before).toBeLessThan(5)
+})
+
+test('suara: baris yang disorot mengikuti yang sedang diucapkan', async ({ page }) => {
+  // browser tes tidak punya suara, jadi mesin ucapnya diganti dengan yang dikendalikan dari sini
+  await page.addInitScript(() => {
+    const spoken: SpeechSynthesisUtterance[] = []
+    Object.assign(window, { spoken })
+    Object.defineProperty(window, 'speechSynthesis', { value: { speak: (u: SpeechSynthesisUtterance) => spoken.push(u), cancel() {} } })
+  })
+  const finishLine = () =>
+    page.evaluate(() => {
+      const last = (window as unknown as { spoken: SpeechSynthesisUtterance[] }).spoken.at(-1)!
+      last.onend?.(new Event('end') as SpeechSynthesisEvent)
+      return { text: last.text, lang: last.lang }
+    })
+
+  await page.goto('/laporan/ugm')
+  await page.getByRole('tab', { name: 'Suara' }).click()
+  await page.getByRole('button', { name: 'Dengarkan' }).click()
+  const lines = page.locator('.heard li')
+  await expect(lines.nth(0)).toHaveClass(/is-now/)
+
+  expect((await finishLine()).lang).toBe('id-ID')
+  await expect(lines.nth(1)).toHaveClass(/is-now/)
+  await expect(page.locator('.heard .is-now')).toHaveCount(1)
+
+  await page.getByRole('button', { name: 'Berhenti' }).click()
+  await expect(page.locator('.heard .is-now')).toHaveCount(0)
+  await finishLine()
+  await expect(page.locator('.heard .is-now')).toHaveCount(0)
 })

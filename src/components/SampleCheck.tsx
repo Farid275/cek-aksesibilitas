@@ -66,7 +66,6 @@ export default function SampleCheck({ data }: { data: ReportData }) {
               <button
                 type="button"
                 aria-pressed={i === at}
-                data-ring
                 onClick={() => {
                   setPlaying(false)
                   setAt(i)
@@ -86,11 +85,11 @@ export default function SampleCheck({ data }: { data: ReportData }) {
         </ul>
         <div className="sample-foot">
           {tour.length > 1 && (
-            <button type="button" onClick={() => setPlaying(!playing)} data-ring>
+            <button type="button" onClick={() => setPlaying(!playing)}>
               {playing ? 'Jeda' : 'Putar'}
             </button>
           )}
-          <Link to={`/laporan/${report.id}`} viewTransition data-ring>
+          <Link to={`/laporan/${report.id}`} viewTransition>
             Buka laporan lengkap
           </Link>
         </div>

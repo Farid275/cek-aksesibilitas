@@ -33,7 +33,7 @@ export default function Home() {
           </p>
         </div>
         <div className="bench">
-          <AddressForm home />
+          <AddressForm />
           {sample && <SampleCheck data={sample} />}
         </div>
       </section>

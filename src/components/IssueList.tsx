@@ -37,7 +37,7 @@ function Item(props: { issue: Issue; open: boolean; node: number; onToggle: () =
   return (
     <li className={open ? 'issue is-open' : 'issue'}>
       <h3>
-        <button type="button" aria-expanded={open} aria-controls={id} onClick={onToggle} data-ring>
+        <button type="button" aria-expanded={open} aria-controls={id} onClick={onToggle}>
           <span className="issue-title">{text.title}</span>
           <span className="issue-meta">
             <Level impact={issue.impact} />
@@ -71,7 +71,6 @@ function Item(props: { issue: Issue; open: boolean; node: number; onToggle: () =
                           type="button"
                           onClick={() => onNode((node - 1 + issue.nodes.length) % issue.nodes.length)}
                           aria-label="Tempat sebelumnya"
-                          data-ring
                         >
                           <Chevron flip />
                         </button>
@@ -83,7 +82,6 @@ function Item(props: { issue: Issue; open: boolean; node: number; onToggle: () =
                           type="button"
                           onClick={() => onNode((node + 1) % issue.nodes.length)}
                           aria-label="Tempat berikutnya"
-                          data-ring
                         >
                           <Chevron />
                         </button>
@@ -126,7 +124,6 @@ function Code({ children, copy = false }: { children: string; copy?: boolean }) 
       {copy && (
         <button
           type="button"
-          data-ring
           onClick={async () => {
             await navigator.clipboard.writeText(children)
             setCopied(true)

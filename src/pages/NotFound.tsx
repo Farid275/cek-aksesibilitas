@@ -7,7 +7,7 @@ export default function NotFound() {
     <section className="plain">
       <h1 tabIndex={-1}>Halaman ini tidak ada</h1>
       <p>Laporan dari pemeriksaan sendiri hanya disimpan sementara. Kalau laporanmu sudah hilang, periksa ulang alamatnya.</p>
-      <Link className="button" to="/" viewTransition data-ring>
+      <Link className="button" to="/" viewTransition>
         Kembali ke beranda
       </Link>
     </section>

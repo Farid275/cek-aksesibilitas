@@ -46,7 +46,7 @@ export default function Transcript({ report }: { report: Report }) {
           : `Semua dari ${items.length} hal pertama punya nama.`}
       </p>
       {canSpeak && (
-        <button type="button" className="button" onClick={() => setAt(at < 0 ? 0 : -1)} data-ring>
+        <button type="button" className="button" onClick={() => setAt(at < 0 ? 0 : -1)}>
           {at < 0 ? 'Dengarkan' : 'Berhenti'}
         </button>
       )}

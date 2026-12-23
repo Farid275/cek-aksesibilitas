@@ -62,7 +62,7 @@ function Content() {
             {name}
           </h1>
           <p>
-            <a href={report.url} rel="noreferrer" data-ring>
+            <a href={report.url} rel="noreferrer">
               {address}
             </a>{' '}
             diperiksa {formatDate(report.checkedAt)}
@@ -111,7 +111,7 @@ function Content() {
         )}
         {site && <History points={site.history} />}
         <p>
-          <Link to="/metode" viewTransition data-ring>
+          <Link to="/metode" viewTransition>
             Lihat cara skor dihitung
           </Link>
         </p>
@@ -165,7 +165,6 @@ function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
           aria-controls="panel"
           tabIndex={tab === id ? 0 : -1}
           onClick={() => onTab(id)}
-          data-ring
         >
           {label}
           {tab === id && <motion.i layoutId="tab-line" transition={{ type: 'spring', stiffness: 300, damping: 32 }} />}

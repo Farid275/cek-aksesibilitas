@@ -44,6 +44,14 @@ export default function LivingText({ lines, spoken }: { lines: string[]; spoken:
     }
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
+      // kursor yang jauh dari judul tidak perlu menghitung apa pun
+      const b = el.getBoundingClientRect()
+      const far = 160
+      const near = e.clientX > b.left - far && e.clientX < b.right + far && e.clientY > b.top - far && e.clientY < b.bottom + far
+      if (!near) {
+        if (pointer.x !== -9999) onLeave()
+        return
+      }
       pointer.x = e.clientX
       pointer.y = e.clientY
       wake()

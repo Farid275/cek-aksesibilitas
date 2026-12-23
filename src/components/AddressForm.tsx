@@ -11,7 +11,7 @@ export function normalize(text: string): string | null {
   }
 }
 
-export default function AddressForm({ home = false, initial = '' }: { home?: boolean; initial?: string }) {
+export default function AddressForm({ initial = '' }: { initial?: string }) {
   const id = useId()
   const navigate = useNavigate()
   const [value, setValue] = useState(initial)
@@ -30,7 +30,7 @@ export default function AddressForm({ home = false, initial = '' }: { home?: boo
 
   return (
     <form className="address" onSubmit={submit} noValidate role="search" aria-label="Periksa halaman">
-      <div className="address-field" data-ring-wrap data-ring {...(home && { 'data-ring-home': '' })}>
+      <div className="address-field">
         <label className="sr-only" htmlFor={id}>
           Alamat halaman yang mau diperiksa
         </label>
@@ -55,7 +55,7 @@ export default function AddressForm({ home = false, initial = '' }: { home?: boo
           }}
         />
       </div>
-      <button type="submit" data-ring>
+      <button type="submit">
         Periksa
       </button>
       <p className="address-error" id={`${id}-galat`} role="alert">

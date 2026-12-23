@@ -47,7 +47,7 @@ Server membuka halaman di Chromium, menggulirnya sampai bawah, memotretnya, menj
 
 **Situs ini harus lolos ujiannya sendiri.** Tes ujung ke ujung menjalankan axe-core pada halaman beranda, laporan, cara menilai, dan halaman hilang. Satu pelanggaran saja membuat tes gagal.
 
-**Animasi mengikuti isinya.** Cincin yang berpindah antarelemen adalah penanda fokus keyboard, bukan hiasan. Semua gerakan dikurangi kalau pengunjung memintanya di pengaturan perangkat.
+**Animasi mengikuti isinya.** Cincin di gambar halaman menunjuk elemen yang sedang dibahas, lalu berhenti dihitung begitu sampai. Semua gerakan dikurangi kalau pengunjung memintanya di pengaturan perangkat.
 
 **Laporan pengunjung tidak disimpan permanen.** Hasil hanya ada di memori server, dan hilang saat server dimulai ulang.
 

@@ -60,7 +60,7 @@ function Progress({ url, onRetry }: { url: string; onRetry: () => void }) {
         </h1>
         <p>{text}</p>
         {retry && (
-          <button type="button" className="button" onClick={onRetry} data-ring>
+          <button type="button" className="button" onClick={onRetry}>
             Coba lagi
           </button>
         )}
@@ -133,16 +133,16 @@ function Progress({ url, onRetry }: { url: string; onRetry: () => void }) {
 function Sketch({ host }: { host: string }) {
   const page = useRef<HTMLDivElement>(null)
   const ring = useRef<HTMLDivElement>(null)
-  const at = useRef(0)
+  const [at, setAt] = useState(0)
   useEffect(() => {
-    const timer = setInterval(() => at.current++, 900)
+    const timer = setInterval(() => setAt((n) => n + 1), 900)
     return () => clearInterval(timer)
   }, [])
   useRing(
     ring,
     () => {
       const parts = page.current?.querySelectorAll('i')
-      return parts?.[at.current % parts.length] ?? null
+      return parts?.[at % parts.length] ?? null
     },
     { within: page },
   )
@@ -162,7 +162,7 @@ function Sketch({ host }: { host: string }) {
       <i className="s-card" />
       <i className="s-card" />
       <i className="s-card" />
-      <div ref={ring} className="ring is-local" />
+      <div ref={ring} className="ring" />
     </div>
   )
 }

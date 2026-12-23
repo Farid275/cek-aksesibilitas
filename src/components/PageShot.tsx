@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import type { Box, Shot } from '../../shared/types.ts'
-import { prefersStill, useRing } from '../lib/ring.ts'
+import { createLoop, prefersStill, useRing } from '../lib/ring.ts'
 
 export interface SpotLabel {
   tag: string
@@ -28,6 +28,7 @@ export default function PageShot(props: {
   const ring = useRef<HTMLDivElement>(null)
   const tip = useRef<HTMLDivElement>(null)
   const camera = useRef({ y: 0, speed: 0, goal: 0 })
+  const wake = useRef(() => {})
 
   useLayoutEffect(() => {
     const move = () => {
@@ -36,6 +37,7 @@ export default function PageShot(props: {
       const window = view.current.offsetHeight
       const middle = ((box.y + box.h / 2) / 100) * height
       camera.current.goal = Math.max(0, Math.min(middle - window * 0.45, height - window))
+      wake.current()
     }
     move()
     const watch = new ResizeObserver(move)
@@ -45,19 +47,20 @@ export default function PageShot(props: {
   }, [box])
 
   useEffect(() => {
-    let frame = 0
-    let before = performance.now()
-    const tick = (now: number) => {
-      frame = requestAnimationFrame(tick)
-      const dt = Math.min((now - before) / 1000, 1 / 30)
-      before = now
+    let last = ''
+    const loop = createLoop((dt) => {
       const c = camera.current
       if (prefersStill()) c.y = c.goal
       else {
         // peredam kritis: kamera berhenti tanpa memantul, hanya cincinnya yang lentur
         c.speed += ((c.goal - c.y) * 90 - c.speed * 19) * dt
         c.y += c.speed * dt
+        if (Math.abs(c.goal - c.y) < 0.05 && Math.abs(c.speed) < 0.5) {
+          c.y = c.goal
+          c.speed = 0
+        }
       }
+      let tipAt = ''
       if (film.current) film.current.style.transform = `translate3d(0, ${-c.y}px, 0)`
       if (tip.current && ring.current && view.current) {
         // label ikut cincin, pindah ke atasnya kalau di bawah tidak muat, dan tidak keluar dari gambar
@@ -67,12 +70,21 @@ export default function PageShot(props: {
         const below = r.bottom - v.top + 10
         const x = Math.max(10, Math.min(r.left - v.left, v.width - w - 10))
         const y = below + h > v.height - 10 ? Math.max(10, r.top - v.top - h - 10) : below
-        tip.current.style.transform = `translate3d(${x}px, ${y}px, 0)`
+        tipAt = `translate3d(${x}px, ${y}px, 0)`
+        tip.current.style.transform = tipAt
       }
-    }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
+      const now = `${c.y} ${tipAt}`
+      const moving = now !== last
+      last = now
+      return moving
+    })
+    wake.current = loop.wake
+    loop.wake()
+    return loop.stop
   }, [])
+
+  // label dan temuan baru dirender bersama kotaknya, jadi keduanya dibangunkan di sini
+  useEffect(() => wake.current(), [box, label?.text])
 
   useRing(ring, () => (box ? spot.current : null), { gap: 5, within: view })
 
@@ -94,7 +106,7 @@ export default function PageShot(props: {
             />
           )}
         </div>
-        <div ref={ring} className="ring is-local is-marker" />
+        <div ref={ring} className="ring is-marker" />
         {box && label && (
           <div ref={tip} className="shot-tip" aria-hidden="true">
             <code>{label.tag}</code> {label.text}

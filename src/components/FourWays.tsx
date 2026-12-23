@@ -78,26 +78,23 @@ export default function FourWays() {
 function Specimen({ way }: { way: Way }) {
   const page = useRef<HTMLDivElement>(null)
   const ring = useRef<HTMLDivElement>(null)
-  const stop = useRef(-1)
+  const [stop, setStop] = useState(-1)
 
   // satu putaran lalu berhenti: gerakan tanpa akhir justru mengganggu sebagian orang
   useEffect(() => {
-    stop.current = -1
-    if (way !== 'keyboard') return
-    const count = page.current?.querySelectorAll('[data-stop]').length ?? 0
-    if (prefersStill()) {
-      stop.current = count - 1
-      return
-    }
-    stop.current = 0
+    if (way !== 'keyboard') return setStop(-1)
+    const last = (page.current?.querySelectorAll('[data-stop]').length ?? 0) - 1
+    if (prefersStill()) return setStop(last)
+    let at = 0
+    setStop(at)
     const timer = setInterval(() => {
-      if (stop.current >= count - 1) clearInterval(timer)
-      else stop.current++
+      if (at >= last) clearInterval(timer)
+      else setStop(++at)
     }, 850)
     return () => clearInterval(timer)
   }, [way])
 
-  useRing(ring, () => page.current?.querySelectorAll('[data-stop]')[stop.current] ?? null, { gap: 4, within: page })
+  useRing(ring, () => page.current?.querySelectorAll('[data-stop]')[stop] ?? null, { gap: 4, within: page })
 
   return (
     <div ref={page} className={`specimen is-${way}`}>
@@ -142,7 +139,7 @@ function Specimen({ way }: { way: Way }) {
           </li>
         ))}
       </ul>
-      <div ref={ring} className="ring is-local" />
+      <div ref={ring} className="ring" />
     </div>
   )
 }

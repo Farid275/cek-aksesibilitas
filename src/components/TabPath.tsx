@@ -39,7 +39,6 @@ export default function TabPath({ report, at, onMove }: { report: Report; at: nu
         <button
           type="button"
           className="button"
-          data-ring
           onClick={() => {
             if (at >= last) onMove(0)
             setPlaying(!playing)
