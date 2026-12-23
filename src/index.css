@@ -1,13 +1,14 @@
-/* Satu tinta merah anggur di atas abu porselen. Tidak ada warna kedua: tingkat keparahan dibedakan
-   dengan bentuk dan kata, karena warna saja tidak bisa diandalkan semua orang. */
+/* Hijau tua untuk tindakan dan hal yang lolos, lime sebagai stabilo yang menunjuk "lihat di sini".
+   Masalah memakai tinta, bukan hijau, supaya tidak terbaca sebagai lolos. Lime selalu berpasangan
+   dengan tinta karena terlalu pucat di latar terang. Tingkat keparahan dibedakan dengan bentuk dan kata. */
 :root {
-  --paper: #ededee;
-  --white: #fbfbfb;
-  --ink: #2b0711;
-  --wine: #7a1230;
-  --soft: #66535a;
-  --line: #2b071126;
-  --rose: #f0b4c2;
+  --paper: #f1f4ef;
+  --white: #ffffff;
+  --ink: #0c2a22;
+  --brand: #0b5d48;
+  --soft: #4c625a;
+  --line: #0c2a2226;
+  --lime: #c9f26b;
 
   --sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --mono: 'Atkinson Hyperlegible Mono Variable', ui-monospace, monospace;
@@ -88,7 +89,7 @@ svg {
   display: block;
 }
 ::selection {
-  background: var(--wine);
+  background: var(--brand);
   color: var(--white);
 }
 
@@ -105,12 +106,12 @@ svg {
 /* ---------- fokus dan sorotan ---------- */
 
 :focus-visible {
-  outline: 2.5px solid var(--wine);
+  outline: 2.5px solid var(--brand);
   outline-offset: 3px;
   border-radius: 4px;
 }
 [data-dark] :focus-visible {
-  outline-color: var(--rose);
+  outline-color: var(--lime);
 }
 h1:focus-visible,
 main:focus-visible {
@@ -120,7 +121,7 @@ main:focus-visible {
 /* Kursor cukup mengubah warna. Tidak ada ukuran yang berubah, jadi tata letak tidak dihitung ulang. */
 @media (hover: hover) {
   a:not(.button, .row, .skip):hover {
-    color: var(--wine);
+    color: var(--brand);
   }
   .top a:hover {
     text-decoration: underline;
@@ -129,12 +130,12 @@ main:focus-visible {
   .filter label:hover,
   .failed summary:hover,
   .sample-list button:hover {
-    background: #2b07110d;
+    background: #0c2a220d;
   }
   .sample-list button:hover {
     box-shadow:
-      -8px 0 #2b07110d,
-      8px 0 #2b07110d;
+      -8px 0 #0c2a220d,
+      8px 0 #0c2a220d;
   }
 }
 
@@ -144,7 +145,7 @@ main:focus-visible {
   z-index: 2;
   top: 0;
   left: 0;
-  border: 2.5px solid var(--wine);
+  border: 2.5px solid var(--brand);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s;
@@ -197,7 +198,7 @@ main:focus-visible {
 
 .brand svg {
   fill: none;
-  stroke: var(--wine);
+  stroke: var(--brand);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -223,7 +224,7 @@ main:focus-visible {
   padding: 0.62rem 1.4rem;
   border: 0;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--brand);
   color: var(--white);
   font-weight: 480;
   text-decoration: none;
@@ -231,7 +232,7 @@ main:focus-visible {
 }
 .button:hover,
 .address button:hover {
-  background: var(--wine);
+  background: var(--ink);
 }
 .button {
   display: inline-block;
@@ -378,7 +379,7 @@ main:focus-visible {
   bottom: -1px;
   left: 0;
   height: 2px;
-  background: var(--wine);
+  background: var(--brand);
   transform-origin: left;
   animation: fill linear both;
 }
@@ -420,11 +421,11 @@ main:focus-visible {
   stroke-linejoin: round;
 }
 .mark circle {
-  fill: var(--ink);
+  fill: var(--brand);
   stroke: none;
 }
 .mark.is-salah circle {
-  fill: var(--wine);
+  fill: var(--ink);
 }
 .mark.is-tanya {
   stroke: var(--ink);
@@ -459,10 +460,10 @@ main:focus-visible {
   background: repeating-linear-gradient(90deg, var(--tick) 0 2px, transparent 2px 2.5%);
 }
 .scale::before {
-  --tick: #2b07112e;
+  --tick: #0c2a222e;
 }
 .scale > span {
-  --tick: var(--wine);
+  --tick: var(--brand);
 }
 
 .address {
@@ -474,15 +475,15 @@ main:focus-visible {
 .address-field {
   border-radius: 999px;
   background: var(--white);
-  box-shadow: inset 0 0 0 1.5px #2b071159;
+  box-shadow: inset 0 0 0 1.5px #0c2a2259;
   transition: box-shadow 0.15s;
 }
 .address-field:hover,
 .address-field:focus-within {
-  box-shadow: inset 0 0 0 2px var(--wine);
+  box-shadow: inset 0 0 0 2px var(--brand);
 }
 .address-field:has(:focus-visible) {
-  outline: 2.5px solid var(--wine);
+  outline: 2.5px solid var(--brand);
   outline-offset: 3px;
 }
 .address-field svg {
@@ -511,7 +512,7 @@ main:focus-visible {
   grid-column: 1 / -1;
   min-height: 1.6em;
   padding: 0.7rem 0 0 1.5rem;
-  color: var(--wine);
+  color: var(--ink);
   font-weight: 520;
 }
 /* ---------- empat pengalaman ---------- */
@@ -519,7 +520,7 @@ main:focus-visible {
 .ways {
   padding: clamp(3.5rem, 6vw, 5rem) var(--edge) 0;
   background: var(--ink);
-  color: #f6ecee;
+  color: #eef5ee;
 }
 .ways {
   margin-top: var(--gap);
@@ -561,7 +562,7 @@ main:focus-visible {
 .ways-steps p {
   max-width: 42ch;
   margin-top: 0.7rem;
-  color: #dcc6cc;
+  color: #c3d6cc;
 }
 
 /* halaman rekaan: sengaja terlihat seperti situs kampus biasa, bukan seperti Cek Akses */
@@ -666,7 +667,10 @@ main:focus-visible {
   transform: scale(1.03);
 }
 .specimen .ring {
-  border-color: #b3123f;
+  border-color: var(--lime);
+  box-shadow:
+    0 0 0 1.5px var(--ink),
+    inset 0 0 0 1.5px var(--ink);
 }
 .specimen-heard {
   position: absolute;
@@ -696,9 +700,13 @@ main:focus-visible {
   color: var(--soft);
 }
 .specimen-heard i {
+  justify-self: start;
   font-style: normal;
   font-weight: 620;
-  color: var(--wine);
+  padding: 0 0.25em;
+  border-radius: 4px;
+  background: var(--lime);
+  color: var(--ink);
 }
 
 /* ---------- daftar situs ---------- */
@@ -754,7 +762,7 @@ main:focus-visible {
   color: var(--white);
 }
 .filter label:has(:focus-visible) {
-  outline: 2.5px solid var(--wine);
+  outline: 2.5px solid var(--brand);
   outline-offset: 3px;
 }
 
@@ -924,7 +932,7 @@ main:focus-visible {
   stroke: var(--ink);
 }
 .checking-steps .is-now circle {
-  stroke: var(--wine);
+  stroke: var(--brand);
   stroke-width: 2.4;
   stroke-dasharray: 38 16;
   animation: turn 1.1s linear infinite;
@@ -971,7 +979,7 @@ main:focus-visible {
 .sketch i {
   height: 12px;
   border-radius: 6px;
-  background: #2b07111f;
+  background: #0c2a221f;
 }
 .sketch .s-brand {
   grid-column: span 4;
@@ -1167,7 +1175,7 @@ main:focus-visible {
   width: 4px;
   height: 6px;
   border-radius: 1px;
-  background: #2b071130;
+  background: #0c2a2230;
 }
 .level i:nth-child(2) {
   height: 9px;
@@ -1179,7 +1187,7 @@ main:focus-visible {
   height: 15px;
 }
 .level .is-on {
-  background: var(--wine);
+  background: var(--ink);
 }
 /* melebar sedikit supaya cincin di tepi isinya tidak terpotong saat tingginya dianimasikan */
 .issue-body {
@@ -1310,7 +1318,7 @@ main:focus-visible {
   margin-right: 0.3rem;
   padding: 0 0.45rem;
   border-radius: 4px;
-  background: var(--rose);
+  background: var(--lime);
   color: var(--ink);
   font: 500 0.8125rem/1.6 var(--mono);
 }
@@ -1328,11 +1336,12 @@ main:focus-visible {
 }
 .ring.is-marker {
   border-width: 3px;
-  /* redupkan sekelilingnya; garis putih menjaga cincin terlihat di atas warna apa pun */
+  /* redupkan sekelilingnya; garis tinta menjaga cincin lime terlihat di atas warna apa pun */
+  border-color: var(--lime);
   box-shadow:
-    0 0 0 2px var(--white),
-    inset 0 0 0 1.5px var(--white),
-    0 0 0 200vmax #2b071147;
+    0 0 0 2px var(--ink),
+    inset 0 0 0 1.5px var(--ink),
+    0 0 0 200vmax #0c2a2247;
 }
 .shot figcaption {
   margin-top: 0.8rem;
@@ -1364,7 +1373,10 @@ main:focus-visible {
   letter-spacing: 0;
 }
 .path-now em {
-  color: var(--wine);
+  padding: 0 0.25em;
+  border-radius: 4px;
+  background: var(--lime);
+  color: var(--ink);
   font-style: normal;
 }
 .path-controls {
@@ -1433,8 +1445,14 @@ input[type='range']::-moz-range-thumb {
   font-weight: 400;
 }
 .heard .is-mute {
-  color: var(--wine);
   font-weight: 600;
+}
+.heard em {
+  justify-self: start;
+  padding: 0 0.25em;
+  border-radius: 4px;
+  background: var(--lime);
+  font-style: normal;
 }
 .heard .is-now {
   font-weight: 720;
@@ -1465,7 +1483,7 @@ input[type='range']::-moz-range-thumb {
   stroke-width: 2;
 }
 .history circle {
-  fill: var(--wine);
+  fill: var(--brand);
 }
 
 /* ---------- cara menilai ---------- */

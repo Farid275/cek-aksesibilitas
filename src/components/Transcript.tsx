@@ -54,7 +54,7 @@ export default function Transcript({ report }: { report: Report }) {
         {items.map((item, i) => (
           <li key={i} className={[i === at && 'is-now', !item.name && needsName(item.role) && 'is-mute'].filter(Boolean).join(' ')}>
             <span>{item.level ? `judul ${item.level}` : roleName(item.role)}</span>
-            {item.name || (needsName(item.role) ? 'tanpa nama' : '')}
+            {item.name || (needsName(item.role) && <em>tanpa nama</em>)}
           </li>
         ))}
       </ol>
