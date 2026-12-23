@@ -1,5 +1,5 @@
 import { createServer, request as httpRequest } from 'node:http'
-import { connect, type AddressInfo, type Socket } from 'node:net'
+import { connect, createServer as createDoor, type AddressInfo, type Socket } from 'node:net'
 import type { Readable } from 'node:stream'
 import { resolvePublic } from './address.ts'
 
@@ -96,13 +96,16 @@ export async function startGuard({
     socket.on('close', () => sockets.delete(socket))
   })
 
-  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done))
+  // Pintunya soket biasa, bukan server.listen: Vercel mengambil alih http.Server.listen untuk
+  // mencari server utama, sehingga proxy ini akan menunggu selamanya di sana.
+  const door = createDoor((socket) => void server.emit('connection', socket))
+  await new Promise<void>((done) => door.listen(0, '127.0.0.1', done))
   return {
-    url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+    url: `http://127.0.0.1:${(door.address() as AddressInfo).port}`,
     close: () =>
       new Promise<void>((done) => {
         for (const socket of sockets) socket.destroy()
-        server.close(() => done())
+        door.close(() => done())
       }),
   }
 }
