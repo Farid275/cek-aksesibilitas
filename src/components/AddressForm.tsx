@@ -29,7 +29,7 @@ export default function AddressForm({ initial = '' }: { initial?: string }) {
   }
 
   return (
-    <form className="address" onSubmit={submit} noValidate role="search" aria-label="Periksa halaman">
+    <form className="address" onSubmit={submit} noValidate role="search" aria-label="Cek aksesibilitas">
       <div className="address-field">
         <label className="sr-only" htmlFor={id}>
           Alamat halaman yang mau diperiksa
@@ -56,7 +56,7 @@ export default function AddressForm({ initial = '' }: { initial?: string }) {
         />
       </div>
       <button type="submit">
-        Periksa
+        Cek aksesibilitas
       </button>
       <p className="address-error" id={`${id}-galat`} role="alert">
         {error}

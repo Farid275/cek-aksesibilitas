@@ -21,7 +21,7 @@ export default function Layout() {
             <rect x="1.5" y="1.5" width="21" height="21" rx="7" />
             <path d="m7.4 12.4 3.2 3.2 6.2-7" />
           </svg>
-          Cek Akses
+          Cek Aksesibilitas
         </Link>
         <nav aria-label="Utama">
           <Link to="/#situs" viewTransition>
@@ -52,6 +52,6 @@ export default function Layout() {
 
 export function usePageTitle(title: string) {
   useEffect(() => {
-    document.title = title ? `${title} | Cek Akses` : 'Cek Akses: bisakah semua orang memakai situs ini?'
+    document.title = title ? `${title} | Cek Aksesibilitas` : 'Cek Aksesibilitas: apakah sebuah situs bisa dipakai semua orang?'
   }, [title])
 }

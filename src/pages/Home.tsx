@@ -25,11 +25,11 @@ export default function Home() {
       <section className="hero">
         <div className="hero-head">
           <h1 tabIndex={-1}>
-            <LivingText lines={['Bisakah semua orang', 'memakai situs ini?']} spoken="Bisakah semua orang memakai situs ini?" />
+            <LivingText lines={['Cek apakah sebuah situs', 'bisa dipakai semua orang']} spoken="Cek apakah sebuah situs bisa dipakai semua orang" />
           </h1>
           <p>
-            Pemeriksa aksesibilitas web dalam bahasa Indonesia. Kamu tahu siapa yang kesulitan memakai sebuah halaman, di
-            bagian mana, dan cara memperbaikinya.
+            Aksesibilitas artinya situs tetap bisa dipakai orang yang sulit melihat, tidak memakai mouse, atau
+            mengandalkan pembaca layar. Tempel alamatnya, lalu lihat masalahnya dan cara memperbaikinya.
           </p>
         </div>
         <div className="bench">

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: cek-akses
+    name: cek-aksesibilitas
     runtime: docker
     plan: free
     region: singapore

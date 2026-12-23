@@ -7,8 +7,8 @@ test('tanpa aturan berarti boleh', () => {
   assert.equal(robotsAllow('User-agent: *\nDisallow:', '/apa'), true)
 })
 
-test('aturan khusus CekAkses mengalahkan aturan umum', () => {
-  const text = 'User-agent: *\nDisallow: /\n\nUser-agent: cekakses\nDisallow: /admin'
+test('aturan khusus CekAksesibilitas mengalahkan aturan umum', () => {
+  const text = 'User-agent: *\nDisallow: /\n\nUser-agent: cekaksesibilitas\nDisallow: /admin'
   assert.equal(robotsAllow(text, '/'), true)
   assert.equal(robotsAllow(text, '/admin/x'), false)
 })
@@ -28,6 +28,6 @@ test('tanda bintang dan penutup dolar', () => {
 })
 
 test('beberapa user-agent berurutan berbagi aturan, komentar diabaikan', () => {
-  const text = 'User-agent: Lain\nUser-agent: CekAkses # kami\nDisallow: / # semua'
+  const text = 'User-agent: Lain\nUser-agent: CekAksesibilitas # kami\nDisallow: / # semua'
   assert.equal(robotsAllow(text, '/'), false)
 })

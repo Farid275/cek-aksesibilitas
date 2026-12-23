@@ -53,7 +53,7 @@ test('tidak ada halaman yang bergeser ke samping', async ({ page }) => {
 test('memeriksa sebuah halaman dari awal sampai laporan', async ({ page }) => {
   await page.goto('/')
   await page.getByLabel('Alamat halaman yang mau diperiksa').fill('http://situs.test:4901/rusak')
-  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await page.getByRole('button', { name: 'Cek aksesibilitas', exact: true }).click()
   await expect(page).toHaveURL(/\/laporan\/u-/, { timeout: 40_000 })
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('situs.test')
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused()
@@ -77,7 +77,7 @@ test('memeriksa sebuah halaman dari awal sampai laporan', async ({ page }) => {
 
 test('alasan kegagalan dijelaskan', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Periksa', exact: true }).click()
+  await page.getByRole('button', { name: 'Cek aksesibilitas', exact: true }).click()
   await expect(page.getByRole('alert')).toHaveText('Isi alamat halamannya dulu.')
   await expect(page.getByLabel('Alamat halaman yang mau diperiksa')).toBeFocused()
 
@@ -96,7 +96,7 @@ test('saat server mati, laporan contoh tetap ditawarkan', async ({ page }) => {
   const input = (await page.locator('.address-field input').boundingBox())!
   expect(Math.abs(icon.y + icon.height / 2 - input.y - input.height / 2)).toBeLessThan(2)
   await page.getByRole('link', { name: 'buka laporan situs yang sudah diperiksa' }).click()
-  await expect(page.getByRole('heading', { name: /situs yang kami pantau/ })).toBeInViewport()
+  await expect(page.getByRole('heading', { name: /situs yang sudah dicek/ })).toBeInViewport()
 })
 
 test('contoh pemeriksaan di beranda: berputar, bisa dijeda, dan bisa dipilih', async ({ page, isMobile }) => {

@@ -57,7 +57,7 @@ await save(`${OUT}/config.json`, {
   version: 3,
   routes: [
     { src: '^/api(?:/.*)?$', dest: '/api' },
-    { src: '^/.*$', status: 307, headers: { Location: `${WEB}/cek-akses/` } },
+    { src: '^/.*$', status: 307, headers: { Location: `${WEB}/cek-aksesibilitas/` } },
   ],
 })
 console.log(`Fungsi siap di ${OUT} (${packages.size} paket)`)

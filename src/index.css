@@ -203,6 +203,20 @@ main:focus-visible {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* di layar tersempit nama dan menunya tetap satu baris */
+@media (max-width: 22rem) {
+  .top {
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+  .top nav {
+    gap: 0.9rem;
+  }
+  .brand svg {
+    width: 20px;
+  }
+}
 
 .bottom {
   display: flex;
@@ -258,9 +272,14 @@ main:focus-visible {
   margin-bottom: clamp(1.4rem, 3.4vh, 2.2rem);
 }
 .hero h1 {
-  font-size: clamp(1.9rem, 3.3vw, 2.9rem);
+  font-size: clamp(1.4rem, 7.3vw, 1.9rem);
   line-height: 1.08;
   letter-spacing: -0.035em;
+}
+@media (min-width: 40rem) {
+  .hero h1 {
+    font-size: clamp(1.9rem, 3.3vw, 2.9rem);
+  }
 }
 .hero-head > p {
   color: var(--soft);
@@ -330,15 +349,22 @@ main:focus-visible {
 }
 .sample-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
   align-items: end;
+  gap: 0.15rem 0;
 }
-.sample-head div p {
+.sample-head > p:not(.sample-score) {
+  flex: 0 0 50%;
   color: var(--soft);
   font-size: 0.9375rem;
 }
+.sample-head > p + p:not(.sample-score) {
+  text-align: right;
+}
 .sample-head h2 {
+  flex: 1;
+  padding-right: 1rem;
   font-size: 1.25rem;
   font-weight: 560;
   letter-spacing: -0.015em;
@@ -348,6 +374,12 @@ main:focus-visible {
   font-weight: 330;
   line-height: 0.9;
   letter-spacing: -0.05em;
+}
+.score small {
+  color: var(--soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 .sample-list {
   border-top: 1px solid var(--line);
@@ -565,7 +597,7 @@ main:focus-visible {
   color: #c3d6cc;
 }
 
-/* halaman rekaan: sengaja terlihat seperti situs kampus biasa, bukan seperti Cek Akses */
+/* halaman rekaan: sengaja terlihat seperti situs kampus biasa, bukan seperti Cek Aksesibilitas */
 .specimen {
   position: relative;
   overflow: hidden;

@@ -24,10 +24,10 @@ export default function SiteList({ index }: { index: SiteIndex }) {
   return (
     <section className="sites" id="situs" aria-labelledby="sites-title">
       <div className="sites-head">
-        <h2 id="sites-title">{index.sites.length} situs yang kami pantau</h2>
+        <h2 id="sites-title">{index.sites.length} situs yang sudah dicek</h2>
         <p>
-          Halaman depannya diperiksa setiap minggu, terakhir pada {formatDate(index.updatedAt)}. Skornya hanya berlaku
-          untuk halaman itu, bukan seluruh situs.
+          Halaman depannya terakhir diperiksa pada {formatDate(index.updatedAt)}. Skornya hanya berlaku untuk halaman
+          itu, bukan seluruh situs.
         </p>
         <fieldset className="filter">
           <legend className="sr-only">Jenis situs</legend>

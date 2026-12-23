@@ -139,6 +139,7 @@ function Score({ value }: { value: number }) {
       <span ref={digits} aria-hidden="true">
         {value}
       </span>
+      <small aria-hidden="true"> dari 100</small>
     </p>
   )
 }
@@ -176,7 +177,7 @@ function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
 
 function History({ points }: { points: { at: string; score: number }[] }) {
   if (points.length < 2) {
-    return <p>Riwayat skor mulai dicatat {formatDate(points[0]?.at ?? new Date().toISOString())} dan bertambah setiap minggu.</p>
+    return <p>Riwayat skor mulai dicatat {formatDate(points[0]?.at ?? new Date().toISOString())} dan bertambah setiap kali situsnya diperiksa ulang.</p>
   }
   const low = Math.max(0, Math.min(...points.map((p) => p.score)) - 5)
   const xy = points.map((p, i) => [(i / (points.length - 1)) * 600, 100 - ((p.score - low) / (100 - low)) * 100] as const)

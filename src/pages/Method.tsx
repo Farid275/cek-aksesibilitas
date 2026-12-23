@@ -68,7 +68,7 @@ export default function Method() {
           tambahkan dua baris ini di robots.txt situsmu.
         </p>
         <pre>
-          <code>{'User-agent: CekAkses\nDisallow: /'}</code>
+          <code>{'User-agent: CekAksesibilitas\nDisallow: /'}</code>
         </pre>
       </section>
 

@@ -54,7 +54,7 @@ export default function FourWays() {
 
   return (
     <section className="ways" data-dark aria-labelledby="ways-title">
-      <h2 id="ways-title">Halaman yang sama, dipakai empat orang</h2>
+      <h2 id="ways-title">Satu halaman, empat orang yang kesulitan memakainya</h2>
       <div className="ways-grid">
         <div className="ways-stage" aria-hidden="true">
           <Specimen way={WAYS[active]!.id} />

@@ -1,10 +1,10 @@
-# Cek Akses
+# Cek Aksesibilitas
 
 Tempel alamat halaman web, lalu lihat siapa yang kesulitan memakainya, di bagian mana, dan cara memperbaikinya. Penjelasannya dalam bahasa Indonesia, tanpa istilah WCAG yang membingungkan.
 
-![Beranda Cek Akses](docs/screenshot.png)
+![Beranda Cek Aksesibilitas](docs/screenshot.png)
 
-Pemeriksa aksesibilitas yang ada umumnya berbahasa Inggris dan menampilkan daftar pelanggaran. Cek Akses menunjukkan akibatnya bagi orang yang memakai halaman itu:
+Pemeriksa aksesibilitas yang ada umumnya berbahasa Inggris dan menampilkan daftar pelanggaran. Cek Aksesibilitas menunjukkan akibatnya bagi orang yang memakai halaman itu:
 
 - **Masalah.** Setiap temuan ditandai di gambar halamannya, disertai siapa yang terdampak, kode aslinya, dan contoh perbaikan.
 - **Keyboard.** Memutar ulang jalur tombol Tab, perhentian demi perhentian, termasuk yang tidak punya nama.

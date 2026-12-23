@@ -64,7 +64,7 @@ export const FAILURES: Record<CheckFailure, { title: string; text: string; short
   },
   'server-mati': {
     title: 'Pemeriksanya sedang tidak aktif',
-    text: 'Server pemeriksa tidak menjawab. Laporan situs yang kami pantau tetap bisa dibuka.',
+    text: 'Server pemeriksa tidak menjawab. Laporan situs yang sudah dicek tetap bisa dibuka.',
     short: 'server tidak menjawab',
     retry: true,
   },

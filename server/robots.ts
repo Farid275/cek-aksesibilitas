@@ -1,5 +1,5 @@
-/** Nama pemeriksa di robots.txt. Pemilik situs bisa menolaknya dengan `User-agent: CekAkses`. */
-export const AGENT = 'CekAkses'
+/** Nama pemeriksa di robots.txt. Pemilik situs bisa menolaknya dengan `User-agent: CekAksesibilitas`. */
+export const AGENT = 'CekAksesibilitas'
 
 interface Rule {
   allow: boolean

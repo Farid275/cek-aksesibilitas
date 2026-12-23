@@ -48,10 +48,9 @@ export default function SampleCheck({ data }: { data: ReportData }) {
       />
       <div className="sample-side">
         <div className="sample-head">
-          <div>
-            <p>Contoh hasil</p>
-            <h2>{site?.name ?? report.host}</h2>
-          </div>
+          <p>Contoh hasil</p>
+          <p aria-hidden="true">Skor dari 100</p>
+          <h2>{site?.name ?? report.host}</h2>
           <p className="sample-score">
             <span className="sr-only">Skor </span>
             {report.score}
