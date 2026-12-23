@@ -90,6 +90,10 @@ test('saat server mati, laporan contoh tetap ditawarkan', async ({ page }) => {
   await page.route('**/api/**', (route) => route.abort())
   await page.goto('/periksa?url=kampus.ac.id')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pemeriksanya sedang tidak aktif')
+  // ikon dan kolom ketiknya sejajar, seperti di beranda
+  const icon = (await page.locator('.address-field svg').boundingBox())!
+  const input = (await page.locator('.address-field input').boundingBox())!
+  expect(Math.abs(icon.y + icon.height / 2 - input.y - input.height / 2)).toBeLessThan(2)
   await page.getByRole('link', { name: 'buka laporan situs yang sudah diperiksa' }).click()
   await expect(page.getByRole('heading', { name: /situs yang kami pantau/ })).toBeInViewport()
 })

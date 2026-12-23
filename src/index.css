@@ -291,8 +291,6 @@ main:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 .bench .address-field {
-  display: flex;
-  align-items: center;
   background: var(--paper);
 }
 .bench .address-error:empty {
@@ -473,6 +471,8 @@ main:focus-visible {
   align-items: stretch;
 }
 .address-field {
+  display: flex;
+  align-items: center;
   border-radius: 999px;
   background: var(--white);
   box-shadow: inset 0 0 0 1.5px #0c2a2259;
